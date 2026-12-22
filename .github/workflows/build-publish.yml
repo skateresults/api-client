@@ -1,10 +1,14 @@
 name: Build & Publish
 
 on:
-  - push
+  push:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
-  build-publish:
+  build:
     runs-on: ubuntu-24.04
 
     concurrency:
@@ -26,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: |
           echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" >> .npmrc
-          pnpm install
+          pnpm install --frozen-lockfile
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Lint
@@ -34,8 +38,56 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Semantic Release
-        run: pnpm run semantic-release
+  release-please:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: release-please-${{ github.ref }}
+      cancel-in-progress: false
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      sha: ${{ steps.release.outputs.sha }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          release-type: node
+          include-component-in-tag: false
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+      - uses: pnpm/action-setup@v6.1.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com/
+          scope: "@skateresults"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Verify released version
+        env:
+          RELEASE_VERSION: ${{ needs.release-please.outputs.version }}
+        run: test "$(node --print "require('./package.json').version")" = "${RELEASE_VERSION}"
+      - name: Build
+        run: pnpm run build
+      - name: Publish to GitHub Packages
+        run: pnpm publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
