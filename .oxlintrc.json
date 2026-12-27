@@ -3,9 +3,6 @@
   "plugins": [
     "typescript"
   ],
-  "categories": {
-    "correctness": "off"
-  },
   "ignorePatterns": [
     "lib",
     "node_modules"
