@@ -41,7 +41,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@tsconfig/recommended": "1.0.13",
+    "@tsconfig/recommended": "1.0.14",
     "husky": "9.1.7",
     "openapi-typescript": "7.13.0",
     "oxfmt": "0.84.0",
