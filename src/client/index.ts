@@ -28,7 +28,9 @@ export function createClient(options: Options = {}): Client {
 
   const kyInstance = ky.create({
     prefixUrl: optionsWithDefaults.host,
-    headers: optionsWithDefaults.token ? { Authorization: `Bearer ${optionsWithDefaults.token}` } : {},
+    headers: optionsWithDefaults.token
+      ? { Authorization: `Bearer ${optionsWithDefaults.token}` }
+      : {},
     retry: optionsWithDefaults.retry,
   });
 

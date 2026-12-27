@@ -14,7 +14,12 @@ export function createRaceAPI(ky: KyInstance) {
         `events/${eventId}/age-groups/${ageGroupId}/competitions/${competitionId}/rounds/${roundId}/races/${raceId}`,
       ).json();
     },
-    async getAll(eventId: string, ageGroupId: string, competitionId: string, roundId: string): Promise<List<Race>> {
+    async getAll(
+      eventId: string,
+      ageGroupId: string,
+      competitionId: string,
+      roundId: string,
+    ): Promise<List<Race>> {
       return await ky(
         `events/${eventId}/age-groups/${ageGroupId}/competitions/${competitionId}/rounds/${roundId}/races`,
       ).json();
