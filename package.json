@@ -23,7 +23,6 @@
     "prepare": "husky",
     "start": "tsc --watch",
     "build": "tsc",
-    "semantic-release": "semantic-release",
     "prepublishOnly": "pnpm run build",
     "lint": "eslint 'src/**' --fix",
     "update-schema": "pnpm run download-schema && pnpm run generate-types",
@@ -39,8 +38,6 @@
     "access": "public"
   },
   "devDependencies": {
-    "@semantic-release/changelog": "6.0.3",
-    "@semantic-release/git": "10.0.1",
     "@tsconfig/recommended": "1.0.13",
     "@typescript-eslint/eslint-plugin": "8.0.0",
     "@typescript-eslint/parser": "8.0.0",
@@ -50,7 +47,6 @@
     "husky": "9.1.7",
     "openapi-typescript": "7.13.0",
     "prettier": "3.9.7",
-    "semantic-release": "22.0.12",
     "typescript": "5.9.3"
   },
   "dependencies": {
