@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ky:
-        specifier: ^1.0.0
-        version: 1.0.1
+        specifier: ^2.0.0
+        version: 2.3.0
     devDependencies:
       '@tsconfig/recommended':
         specifier: 1.0.13
@@ -344,9 +344,9 @@ packages:
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
 
-  ky@1.0.1:
-    resolution: {integrity: sha512-UvcwpQO0LOuZwG0Ti3VDo6w57KYt+r4bWEYlNaMt82hgyFtse86QtOGum1RzsZni31FndXQl6NvtDArfunt2JQ==}
-    engines: {node: '>=18'}
+  ky@2.3.0:
+    resolution: {integrity: sha512-xHHet508jUmMN2J7v50YZLirF6+exNSm9EfBWZ3mDyO3bEhV6c77AWKws51SX7VIElm8UHU5TvDZCQ3mTnScIw==}
+    engines: {node: '>=22'}
 
   minimatch@5.1.9:
     resolution: {integrity: sha512-7o1wEA2RyMP7Iu7GNba9vc0RWWGACJOCZBJX2GJWip0ikV+wcOsgVuY9uE8CPiyQhkGFSlhuSkZPavN7u1c2Fw==}
@@ -626,7 +626,7 @@ snapshots:
 
   json-schema-traverse@1.0.0: {}
 
-  ky@1.0.1: {}
+  ky@2.3.0: {}
 
   minimatch@5.1.9:
     dependencies:
